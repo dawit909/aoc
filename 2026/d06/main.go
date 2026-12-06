@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"slices"
 	"strconv"
@@ -9,7 +10,7 @@ import (
 )
 
 func main() {
-	raw, err := os.ReadFile("input2.txt")
+	raw, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -35,13 +36,8 @@ func main() {
 	}
 
 	// 2. Find the min steps from one corner to another
-	fmt.Println(findMinEdges(corners[0], corners[1], 999999, grid),
-		findMinEdges(corners[0], corners[2], 999999, grid),
-		findMinEdges(corners[0], corners[3], 999999, grid),
-	)
-	minEdges := min(findMinEdges(corners[0], corners[1], 999999, grid),
-		findMinEdges(corners[0], corners[2], 999999, grid))
-	fmt.Println(minEdges)
+	minEdges := int(math.Sqrt(float64(len(grid)))) - 1
+
 	// 3. Find a point that reaches all corner nodes by the min steps
 	var isCenter bool
 	for id := range grid {
